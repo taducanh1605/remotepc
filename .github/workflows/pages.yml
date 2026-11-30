@@ -29,7 +29,7 @@ jobs:
           assert re.fullmatch(r"stream-[0-9a-f]{16}\.js", manifest["entry"])
           expected = {"index.html", "style.css", "sw.js", "microphone-worklet.js",
                       "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png",
-                      "COPYING.txt", "SOURCE.txt", manifest["entry"]}
+                      manifest["entry"]}
           assert set(manifest["files"]) == expected
           assert {p.name for p in root.iterdir()} == expected | {"distribution.json"}
           for name, digest in manifest["files"].items():
