@@ -30,6 +30,8 @@
         <label id="connection-group-label" for="connection-group" hidden>Connection grouping</label>
         <select id="connection-group" hidden disabled><option value="all">All unified</option><option value="video-audio">Video + audio</option><option value="video-input">Video + input</option><option value="audio-input">Audio + input</option></select>
         <p id="unified-help" class="hint">Off: three separate connections. On: combine the selected signals; the remaining signal uses its own connection. Applies when reconnecting. Video + input and Audio + input require an updated Host.</p>
+        <label for="connection-transport">Stream transport</label>
+        <select id="connection-transport"><option value="auto">Auto (Tunnel / Direct)</option><option value="websocket">WebSocket (Tunnel / 1-Port)</option><option value="webrtc">WebRTC (Legacy Direct)</option></select>
         <label class="check-option"><input id="connection-auto-bitrate" type="checkbox"> Auto bitrate</label>
         <div id="connection-manual-bitrate">
         <label for="connection-bitrate">Manual bitrate limit</label>
@@ -47,6 +49,7 @@
     <p id="handoff-recovery" hidden><a href="https://taducanh1605.github.io/espwake/">Return to ESPWake and open RemotePC again</a></p>
     <section id="stream-shell" aria-label="Remote stream" hidden>
       <p id="stream-loading" role="status" hidden>Connecting…</p>
+      <canvas id="ws-screen" hidden aria-hidden="true"></canvas>
       <video id="screen" autoplay muted playsinline tabindex="0" aria-label="Remote desktop. Focus to send keyboard input."></video>
       <details id="stream-tools" hidden>
         <summary aria-label="Remote controls" title="Tap to open. Drag to move; arrow keys move, Home resets."><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
@@ -172,6 +175,6 @@
       <button type="button" id="browser-help-close">Close</button>
     </dialog>
   </main>
-  <script type="module" src="./stream-4e20230f41c9c7d2.js"></script>
+  <script type="module" src="./stream-fb54a6c4e4549c22.js"></script>
 </body>
 </html>
