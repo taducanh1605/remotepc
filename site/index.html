@@ -49,7 +49,8 @@
     <p id="android-download">Can't connect in your browser? <a id="android-download-link" href="https://github.com/taducanh1605/remotepc#android-downloads" target="_blank" rel="noopener noreferrer">Download Njk Stream for Android (APK)</a> and try the native app. Choose the APK matching your installed app and device. <span id="android-download-status" role="status"></span></p>
     <p id="handoff-recovery" hidden><a href="https://taducanh1605.github.io/espwake/">Return to ESPWake and open RemotePC again</a></p>
     <section id="stream-shell" aria-label="Remote stream" hidden>
-      <p id="stream-loading" role="status" hidden>Connecting…</p>
+      <div id="stream-loading" role="status" aria-live="polite" hidden><span class="loading-spinner" aria-hidden="true"></span><span id="stream-loading-text">Connecting</span></div>
+      <div id="clipboard-toast" class="clipboard-toast" role="status" aria-live="polite" hidden><span id="clipboard-toast-preview"></span><button id="clipboard-toast-copy" type="button">Copy</button><button id="clipboard-toast-close" type="button" aria-label="Dismiss clipboard notification">×</button></div>
       <canvas id="ws-screen" hidden aria-hidden="true"></canvas>
       <video id="screen" autoplay muted playsinline tabindex="0" aria-label="Remote desktop. Focus to send keyboard input."></video>
       <details id="stream-tools" hidden>
@@ -87,6 +88,14 @@
           <button type="button" data-key="AltLeft" aria-pressed="false">ALT</button>
         </div>
         <output id="keyboard-status" role="status" aria-live="polite"></output>
+        </fieldset>
+        <fieldset class="control-group"><legend>Clipboard &amp; Files</legend>
+        <label class="check-option"><input id="clipboard-sync" type="checkbox" checked> Auto-sync clipboard</label>
+        <button id="clipboard-send" type="button" disabled>Send clipboard</button>
+        <button id="clipboard-copy" type="button" disabled>Copy from Host</button>
+        <input id="clipboard-paste-box" type="text" placeholder="Paste here to send to Host…" autocomplete="off" spellcheck="false" disabled aria-label="Paste text to send to Host clipboard">
+        <button id="open-files" type="button" disabled>Transfer files…</button>
+        <output id="clipboard-status" role="status" aria-live="polite"></output>
         </fieldset>
         <fieldset class="control-group"><legend>Connection</legend>
         <output id="playback-status" role="status" aria-live="polite"></output>
@@ -160,6 +169,24 @@
         <button id="exit-quit" type="button">Quit session</button>
         </div>
       </dialog>
+      <dialog id="file-transfer-dialog" aria-labelledby="file-transfer-title">
+        <div class="file-dialog-header">
+          <h2 id="file-transfer-title">Host Downloads &amp; File Transfer</h2>
+          <button id="file-transfer-close" type="button" aria-label="Close file transfer">×</button>
+        </div>
+        <div class="file-transfer-actions">
+          <input id="file-upload-input" type="file" multiple hidden>
+          <button id="file-upload-btn" type="button">Upload to Host</button>
+          <button id="file-cancel-upload" type="button" hidden>Cancel upload</button>
+          <button id="file-up-dir" type="button" disabled>Up</button>
+          <button id="file-refresh" type="button">Refresh</button>
+        </div>
+        <p id="file-path-label" class="file-path-label">Downloads</p>
+        <progress id="file-transfer-progress" max="100" value="0" hidden></progress>
+        <p id="file-transfer-progress-label" class="hint" hidden></p>
+        <div id="file-list" class="file-list"></div>
+        <p id="file-transfer-status" role="status" aria-live="polite"></p>
+      </dialog>
     </section>
     <dialog id="browser-recommendations" aria-labelledby="browser-recommendations-title">
       <h2 id="browser-recommendations-title">Recommended browsers</h2>
@@ -176,6 +203,6 @@
       <button type="button" id="browser-help-close">Close</button>
     </dialog>
   </main>
-  <script type="module" src="./stream-463bcd4b854eed37.js"></script>
+  <script type="module" src="./stream-8c894bc230c22620.js"></script>
 </body>
 </html>
