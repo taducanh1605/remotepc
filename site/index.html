@@ -25,6 +25,7 @@
       <label for="token">Access token</label>
       <input id="token" name="token" type="password" required minlength="32" autocomplete="off" spellcheck="false">
       <label class="check-option"><input id="connect-fullscreen" type="checkbox"> Fullscreen</label>
+      <label class="check-option"><input id="connect-disable-other-displays" type="checkbox" checked> Disable other displays</label>
       <details id="connection-settings">
         <summary>Connection settings</summary>
         <label class="check-option"><input id="unified-connection" type="checkbox" aria-describedby="unified-help"> Unified connection</label>
@@ -104,6 +105,7 @@
         <select id="stream-connection-group" hidden disabled><option value="all">All unified</option><option value="video-audio">Video + audio</option><option value="video-input">Video + input</option><option value="audio-input">Audio + input</option></select>
         <p id="stream-unified-help" class="hint">Saved for your next connection; changing this does not interrupt the current stream.</p>
         <label class="check-option"><input id="background-keepalive" type="checkbox" checked> Keep stream alive in background</label>
+        <label class="check-option"><input id="disable-other-displays" type="checkbox" checked> Disable other displays</label>
         <label for="stream-theme">Theme</label>
         <select id="stream-theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
         </fieldset>
@@ -203,6 +205,6 @@
       <button type="button" id="browser-help-close">Close</button>
     </dialog>
   </main>
-  <script type="module" src="./stream-9ce01f0c6326f271.js"></script>
+  <script type="module" src="./stream-1c401e88e3d69089.js"></script>
 </body>
 </html>
