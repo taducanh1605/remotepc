@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "product": "njk-pwa",
-  "version": 73,
-  "entry": "stream-1c401e88e3d69089.js",
+  "version": 74,
+  "entry": "stream-76f0fd0a45c9e53e.js",
   "files": {
     "icon-192.png": "35ad8445c93d5076d142d2f861da55fb131d0449d662ab39fe05135f938c9778",
     "icon-512.png": "6b5bd0e8d316009d6f754f49426b9c3a58fa689c6b15959e0b62d60d6fcd12c4",
     "icon.svg": "a8b76d4afa5883453c40eb75a7a1b478968557e07ebb3f9066550f831b9c1fc3",
-    "index.html": "2e9b6bcda1e48bfe3474509d7b535cab6d2d0869534bcf67a1a4424955e89910",
+    "index.html": "1116bb9eacc737e54d30ffd65de9ef1554a184e1502099b71d36e6e42d25eb85",
     "manifest.webmanifest": "18a9868cad3d0b270336679963a4d5ef73c17d74bcd6c3aa33e73b5ff0695ba7",
     "microphone-worklet.js": "f5d015179f1214170b4136e51d7a41b976df8741866a0edb7ea13542414385b8",
-    "stream-1c401e88e3d69089.js": "1c401e88e3d69089bc077b04e346060ba8dff40033ca9de30f5c64eae3b20173",
+    "stream-76f0fd0a45c9e53e.js": "76f0fd0a45c9e53edfcd96805db5e5340b1ded96b3ef6a172a2fa7882026ef02",
     "style.css": "8b52ca296bfe2b4d4e824faaf076c36bae42b48bac56d9681ff3c1fdbfaa5deb",
-    "sw.js": "b1224c4ffe050b28e625e23f1c5484c42e6481b45ec3f0d7ebea499862de279d"
+    "sw.js": "d98709facfbd27ec57adad85bf8217e078b829a8a89e9ce5d65f43830d1c12e6"
   }
 }
