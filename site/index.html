@@ -3,208 +3,278 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#14231d">
+  <meta name="theme-color" content="#0d1512">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Authenticated browser desktop streaming for Njk Host">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=20261219-v75">
   <title>Njk Stream</title>
 </head>
 <body>
   <header class="app-header">
-    <h1>Njk Stream</h1>
+    <div class="brand-lockup">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2.5" y="4" width="19" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M8 20.5h8M12 17v3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M9.5 10.5l2.2 2.2 3.8-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h1>Njk Stream</h1>
+    </div>
     <button id="theme-toggle" class="theme-button" type="button" aria-label="Color theme">Auto</button>
   </header>
   <main>
-    <form id="connection">
-      <label for="host">Host address</label>
-      <input id="host" name="host" type="url" placeholder="https://host.example:32027" required autocomplete="url" spellcheck="false">
-      <button id="trust-host" type="button">Trust host certificate…</button>
-      <button id="download-host-cert" type="button">Download Root CA certificate…</button>
-      <label for="token">Access token</label>
-      <input id="token" name="token" type="password" required minlength="32" autocomplete="off" spellcheck="false">
-      <label class="check-option"><input id="connect-fullscreen" type="checkbox"> Fullscreen</label>
-      <label class="check-option"><input id="connect-disable-other-displays" type="checkbox" checked> Disable other displays</label>
-      <details id="connection-settings">
-        <summary>Connection settings</summary>
-        <label class="check-option"><input id="unified-connection" type="checkbox" aria-describedby="unified-help"> Unified connection</label>
-        <label id="connection-group-label" for="connection-group" hidden>Connection grouping</label>
-        <select id="connection-group" hidden disabled><option value="all">All unified</option><option value="video-audio">Video + audio</option><option value="video-input">Video + input</option><option value="audio-input">Audio + input</option></select>
-        <p id="unified-help" class="hint">Off: three separate connections. On: combine the selected signals; the remaining signal uses its own connection. Applies when reconnecting. Video + input and Audio + input require an updated Host.</p>
-        <label for="connection-transport">Stream transport</label>
-        <select id="connection-transport"><option value="auto">Auto (Tunnel / Direct)</option><option value="websocket">WebSocket (Tunnel / 1-Port)</option><option value="webrtc">WebRTC (Legacy Direct)</option></select>
-        <label class="check-option"><input id="connection-auto-bitrate" type="checkbox"> Auto bitrate</label>
-        <div id="connection-manual-bitrate">
-        <label for="connection-bitrate">Manual bitrate limit</label>
-        <select id="connection-bitrate" aria-describedby="connection-bitrate-status"><option value="auto">Auto</option></select>
-        <output id="connection-bitrate-status" role="status" aria-live="polite"></output>
+    <form id="connection" class="connect-card">
+      <div class="field-group">
+        <label for="host">Host address</label>
+        <input id="host" name="host" type="url" placeholder="https://host.example:32027" required autocomplete="url" spellcheck="false">
+        <div class="inline-actions">
+          <button id="trust-host" class="btn-secondary" type="button">Trust cert…</button>
+          <button id="download-host-cert" class="btn-secondary" type="button">Root CA…</button>
         </div>
-        <output id="connection-bitrate-recommendation" role="status" aria-live="polite"></output>
-        <label class="check-option"><input id="connection-background-keepalive" type="checkbox" checked> Keep stream alive in background</label>
+      </div>
+      <div class="field-group">
+        <label for="token">Access token</label>
+        <input id="token" name="token" type="password" required minlength="32" autocomplete="off" spellcheck="false" placeholder="Paste access token…">
+      </div>
+      <div class="switch-list">
+        <label class="check-option"><input id="connect-fullscreen" type="checkbox"> <span>Fullscreen</span></label>
+        <label class="check-option"><input id="connect-disable-other-displays" type="checkbox" checked> <span>Disable other displays</span></label>
+      </div>
+      <details id="connection-settings" class="settings-disclosure">
+        <summary>Connection settings</summary>
+        <div class="disclosure-body">
+          <div class="field-group">
+            <label for="connection-transport">Transport</label>
+            <select id="connection-transport"><option value="auto">Auto (Tunnel / Direct)</option><option value="websocket">WebSocket (1-Port)</option><option value="webrtc">WebRTC (Legacy)</option></select>
+          </div>
+          <label class="check-option"><input id="unified-connection" type="checkbox" aria-describedby="unified-help"> <span>Unified connection</span></label>
+          <div class="field-group">
+            <label id="connection-group-label" for="connection-group" hidden>Grouping</label>
+            <select id="connection-group" hidden disabled><option value="all">All unified</option><option value="video-audio">Video + audio</option><option value="video-input">Video + input</option><option value="audio-input">Audio + input</option></select>
+          </div>
+          <p id="unified-help" class="hint" hidden>Off uses 3 connections; on merges selected signals on reconnect.</p>
+          <label class="check-option"><input id="connection-auto-bitrate" type="checkbox"> <span>Auto bitrate</span></label>
+          <div id="connection-manual-bitrate" class="field-group">
+            <label for="connection-bitrate">Manual bitrate</label>
+            <select id="connection-bitrate" aria-describedby="connection-bitrate-status"><option value="auto">Auto</option></select>
+            <output id="connection-bitrate-status" class="status-note" role="status" aria-live="polite"></output>
+          </div>
+          <output id="connection-bitrate-recommendation" class="status-note" role="status" aria-live="polite"></output>
+          <label class="check-option"><input id="connection-background-keepalive" type="checkbox" checked> <span>Keep alive in background</span></label>
+        </div>
       </details>
-      <button type="submit" id="connect">Connect</button>
-      <button type="button" id="connection-browser-help">Recommended browsers</button>
+      <button type="submit" id="connect" class="btn-primary">Connect</button>
+      <div class="card-footer-links">
+        <button type="button" id="connection-browser-help" class="btn-ghost">Recommended browsers</button>
+      </div>
     </form>
-    <p id="status" role="status" aria-live="polite">Disconnected</p>
-    <p id="android-download">Can't connect in your browser? <a id="android-download-link" href="https://github.com/taducanh1605/remotepc#android-downloads" target="_blank" rel="noopener noreferrer">Download Njk Stream for Android (APK)</a> and try the native app. Choose the APK matching your installed app and device. <span id="android-download-status" role="status"></span></p>
-    <p id="handoff-recovery" hidden><a href="https://taducanh1605.github.io/espwake/">Return to ESPWake and open RemotePC again</a></p>
+    <p id="status" class="page-status" role="status" aria-live="polite">Disconnected</p>
+    <p id="android-download" class="subtle-note">Need the native app? <a id="android-download-link" href="https://github.com/taducanh1605/remotepc#android-downloads" target="_blank" rel="noopener noreferrer">Download Android APK</a> <span id="android-download-status" role="status"></span></p>
+    <p id="handoff-recovery" class="subtle-note" hidden><a href="https://taducanh1605.github.io/espwake/">Return to ESPWake</a></p>
     <section id="stream-shell" aria-label="Remote stream" hidden>
       <div id="stream-loading" role="status" aria-live="polite" hidden><span class="loading-spinner" aria-hidden="true"></span><span id="stream-loading-text">Connecting</span></div>
-      <div id="clipboard-toast" class="clipboard-toast" role="status" aria-live="polite" hidden><span id="clipboard-toast-preview"></span><button id="clipboard-toast-copy" type="button">Copy</button><button id="clipboard-toast-close" type="button" aria-label="Dismiss clipboard notification">×</button></div>
+      <div id="clipboard-toast" class="clipboard-toast" role="status" aria-live="polite" hidden><span id="clipboard-toast-preview"></span><button id="clipboard-toast-copy" class="btn-secondary" type="button">Copy</button><button id="clipboard-toast-close" class="icon-close" type="button" aria-label="Dismiss clipboard notification"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
       <canvas id="ws-screen" hidden aria-hidden="true"></canvas>
       <video id="screen" autoplay muted playsinline tabindex="0" aria-label="Remote desktop. Focus to send keyboard input."></video>
       <details id="stream-tools" hidden>
         <summary aria-label="Remote controls" title="Tap to open. Drag to move; arrow keys move, Home resets."><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
         <nav class="stream-menu-controls" aria-label="Remote controls">
-        <fieldset class="control-group"><legend>Quick actions</legend>
-        <button id="rotate-screen" type="button" disabled>Rotate screen</button>
-        <button id="fullscreen" disabled>Toggle immersive mode</button>
-        <button id="soft-keyboard" aria-pressed="false">Keyboard</button>
-        <select id="typing-mode" aria-label="Typing mode"><option value="host">Host keyboard / UniKey (US layout)</option><option value="unicode">Direct Unicode / mobile IME</option></select>
-        <button id="disconnect" disabled>Disconnect</button>
-        <button id="microphone" disabled aria-pressed="false">Enable microphone</button>
-        <button id="pointer-lock">Lock mouse</button>
-        <button id="desktop-audio" disabled>Mute desktop audio</button>
-        </fieldset>
+          <div class="hud-tabs" role="tablist" aria-label="Control sections">
+            <button type="button" role="tab" id="tab-actions" data-menu-tab="actions" aria-selected="true" aria-controls="panel-actions" tabindex="0">Actions</button>
+            <button type="button" role="tab" id="tab-input" data-menu-tab="input" aria-selected="false" aria-controls="panel-input" tabindex="-1">Input</button>
+            <button type="button" role="tab" id="tab-display" data-menu-tab="display" aria-selected="false" aria-controls="panel-display" tabindex="-1">Display</button>
+            <button type="button" role="tab" id="tab-more" data-menu-tab="more" aria-selected="false" aria-controls="panel-more" tabindex="-1">More</button>
+          </div>
 
-        <fieldset class="control-group"><legend>Keyboard and input</legend>
-        <label class="check-option"><input id="keyboard-resize" type="checkbox" checked> Resize Host desktop for keyboard</label>
-        <p class="hint">Off: keep Host resolution and fit the whole picture above the keyboard.</p>
-        <div id="keyboard-accessory" role="group" aria-label="Remote keyboard extra keys">
-          <button type="button" data-key="Escape">ESC</button>
-          <button type="button" data-key="ShiftLeft" aria-pressed="false">SHIFT</button>
-          <button type="button" data-key="CapsLock" aria-pressed="false">CAPS</button>
+          <section id="panel-actions" class="hud-panel" role="tabpanel" data-menu-panel="actions" aria-labelledby="tab-actions">
+            <div class="action-grid">
+              <button id="rotate-screen" class="hud-tile" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M20 9a8 8 0 0 0-3-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M17 3.5V6h2.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="btn-label">Rotate</span>
+              </button>
+              <button id="fullscreen" class="hud-tile" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span class="btn-label">Immersive</span>
+              </button>
+              <button id="soft-keyboard" class="hud-tile" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M6.5 9.5h.01M10 9.5h.01M14 9.5h.01M17.5 9.5h.01M7.5 13h.01M11 13h.01M14.5 13h.01M17.5 13h.01M8 16h8" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                <span class="btn-label">Keyboard</span>
+              </button>
+              <button id="microphone" class="hud-tile" type="button" disabled aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                <span class="btn-label">Mic</span>
+              </button>
+              <button id="pointer-lock" class="hud-tile" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 3.5l13 7.5-5.5 1.8-2.2 5.7z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
+                <span class="btn-label">Lock mouse</span>
+              </button>
+              <button id="desktop-audio" class="hud-tile" type="button" disabled aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                <span class="btn-label">Audio off</span>
+              </button>
+              <button id="open-files" class="hud-tile" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>
+                <span class="btn-label">Files</span>
+              </button>
+              <button id="disconnect" class="hud-tile is-danger" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v8M7.5 6.3a7.5 7.5 0 1 0 9 0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                <span class="btn-label">Disconnect</span>
+              </button>
+            </div>
+            <div class="setting-row">
+              <label for="typing-mode">Typing</label>
+              <select id="typing-mode" aria-label="Typing mode"><option value="host">Host / UniKey</option><option value="unicode">Unicode / IME</option></select>
+            </div>
+          </section>
 
-          <button type="button" data-key="Tab">TAB</button>
-          <button type="button" data-key="ArrowUp" aria-label="Up arrow">UP</button>
-          <button type="button" data-key="Delete">DEL</button>
+          <section id="panel-input" class="hud-panel" role="tabpanel" data-menu-panel="input" aria-labelledby="tab-input" hidden>
+            <div id="keyboard-accessory" role="group" aria-label="Remote keyboard extra keys">
+              <button type="button" data-key="Escape">ESC</button>
+              <button type="button" data-key="ShiftLeft" aria-pressed="false">SHIFT</button>
+              <button type="button" data-key="CapsLock" aria-pressed="false">CAPS</button>
 
-          <button type="button" data-key="ArrowLeft" aria-label="Left arrow">LEFT</button>
-          <button type="button" data-key="ArrowDown" aria-label="Down arrow">DOWN</button>
-          <button type="button" data-key="ArrowRight" aria-label="Right arrow">RIGHT</button>
+              <button type="button" data-key="Tab">TAB</button>
+              <button type="button" data-key="ArrowUp" aria-label="Up arrow">UP</button>
+              <button type="button" data-key="Delete">DEL</button>
 
-          <button type="button" data-key="ControlLeft" aria-pressed="false">CTRL</button>
-          <button type="button" data-key="MetaLeft" aria-pressed="false">WIN</button>
-          <button type="button" data-key="AltLeft" aria-pressed="false">ALT</button>
-        </div>
-        <output id="keyboard-status" role="status" aria-live="polite"></output>
-        </fieldset>
-        <fieldset class="control-group"><legend>Clipboard &amp; Files</legend>
-        <label class="check-option"><input id="clipboard-sync" type="checkbox" checked> Auto-sync clipboard</label>
-        <button id="clipboard-send" type="button" disabled>Send clipboard</button>
-        <button id="clipboard-copy" type="button" disabled>Copy from Host</button>
-        <input id="clipboard-paste-box" type="text" placeholder="Paste here to send to Host…" autocomplete="off" spellcheck="false" disabled aria-label="Paste text to send to Host clipboard">
-        <button id="open-files" type="button" disabled>Transfer files…</button>
-        <output id="clipboard-status" role="status" aria-live="polite"></output>
-        </fieldset>
-        <fieldset class="control-group"><legend>Connection</legend>
-        <output id="playback-status" role="status" aria-live="polite"></output>
-        <label class="check-option"><input id="stream-unified-connection" type="checkbox" aria-describedby="stream-unified-help"> Unified connection</label>
-        <label id="stream-connection-group-label" for="stream-connection-group" hidden>Connection grouping</label>
-        <select id="stream-connection-group" hidden disabled><option value="all">All unified</option><option value="video-audio">Video + audio</option><option value="video-input">Video + input</option><option value="audio-input">Audio + input</option></select>
-        <p id="stream-unified-help" class="hint">Saved for your next connection; changing this does not interrupt the current stream.</p>
-        <label class="check-option"><input id="background-keepalive" type="checkbox" checked> Keep stream alive in background</label>
-        <label class="check-option"><input id="disable-other-displays" type="checkbox" checked> Disable other displays</label>
-        <label for="stream-theme">Theme</label>
-        <select id="stream-theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
-        </fieldset>
-        <fieldset class="control-group"><legend>Picture and quality</legend>
-        <label for="stream-fps">Frame rate</label>
-        <select id="stream-fps"><option value="60">60 FPS</option><option value="120">120 FPS</option><option value="90">90 FPS</option><option value="30">30 FPS</option></select>
-        <label for="stream-detail">Desktop detail</label>
-        <select id="stream-detail"><option value="auto">Auto (device pixels)</option><option value="1">Standard (1× CSS)</option><option value="2">High (2× CSS)</option></select>
-        <p class="hint">Auto uses the browser's device pixel ratio, bounded by the encoder. Detail changes resolution, never Windows DPI. Privacy settings may hide the true pixel ratio.</p>
-        <label class="check-option"><input id="enable-desktop-scale" type="checkbox"> Allow Windows DPI changes</label>
-        <div id="desktop-dpi-settings" class="control-group" hidden>
-        <label for="desktop-scale">Windows DPI</label>
-        <select id="desktop-scale"><option value="0">Restore system DPI</option><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="175">175%</option><option value="200">200%</option><option value="225">225%</option><option value="250">250%</option><option value="300">300%</option></select>
-        <label class="check-option"><input id="auto-desktop-scale" type="checkbox"> Auto DPI</label>
-        </div>
-        <output id="desktop-scale-status" role="status" aria-live="polite"></output>
-        <p class="hint">DPI control is off by default. Off sends no DPI command, including on reconnect, and does not restore/change the current Host DPI. Enabling DPI control can resize game windows.</p>
-        <label class="check-option"><input id="video-adaptation" type="checkbox"> Auto bitrate</label>
-        <div id="stream-manual-bitrate">
-        <label for="stream-bitrate">Manual bitrate limit</label>
-        <select id="stream-bitrate"><option value="auto">Recommended (fixed)</option><option value="1000">1 Mbps</option><option value="2000">2 Mbps</option><option value="4000">4 Mbps</option><option value="8000">8 Mbps</option><option value="12000">12 Mbps</option><option value="20000">20 Mbps</option><option value="30000">30 Mbps</option><option value="40000">40 Mbps</option><option value="60000">60 Mbps</option><option value="80000">80 Mbps</option><option value="100000">100 Mbps</option></select>
-        <output id="bitrate-limit-status" role="status" aria-live="polite"></output>
-        <p class="hint">Live changes above 20 Mbps require Njk Host 0.1.27 or later and enough network/decoder capacity. 100 Mbps is a limit, not a guarantee of sharper or faster video.</p>
-        </div>
-        <output id="bitrate-recommendation" role="status" aria-live="polite"></output>
-        <p class="hint">Auto chooses a limit for the actual desktop pixel size (including detail/DPI), not the manual selection. After three samples below 25 FPS, the ceiling stays at 20 Mbps or lower and bitrate adapts until Auto is turned off or quality is reapplied. Resolution and Windows DPI are unchanged.</p>
-        <button id="apply-quality" disabled>Apply quality</button>
-        <label class="check-option"><input id="latency-adaptation" type="checkbox" disabled> Reduce bitrate at high RTT</label>
-        <p class="hint">Auto bitrate, RTT reduction and Windows DPI control default off; saved choices are preserved. Manual mode permits up to 100 Mbps, but excessive bitrate can overflow the browser's receive buffers.</p>
-        <output id="video-quality">Video quality: negotiating…</output>
-        <output id="quality-request" role="status" aria-live="polite"></output>
-        <output id="audio-status" role="status" aria-live="polite"></output>
-        </fieldset>
-        <fieldset class="control-group"><legend>Controllers</legend>
-        <label class="check-option"><input id="gamepad" type="checkbox" checked disabled aria-describedby="gamepad-attention"> Enable gamepads</label>
-        <p id="gamepad-attention" class="hint">Attention: Some browsers mis-map gamepads. Compatibility mode cannot restore missing inputs.</p>
-        <label for="gamepad-profile">Gamepad mapping</label>
-        <select id="gamepad-profile" aria-describedby="gamepad-attention gamepad-profile-help"><option value="standard">Standard (default)</option><option value="xbox-android-chromium">Xbox / Android Chromium (partial)</option></select>
-        <p id="gamepad-profile-help" class="hint">Use compatibility only for the shifted Xbox buttons and right stick appearing as triggers. Leave Standard selected when input is correct.</p>
-        <button type="button" id="stream-browser-help">Recommended browsers</button>
-        <output id="gamepad-status" role="status" aria-live="polite"></output>
-        </fieldset>
-        <details class="control-group"><summary>Diagnostics</summary>
-        <output id="latency" aria-live="polite">Control RTT: measuring…</output>
-        <p id="input-capabilities" role="status" aria-live="polite">Waiting for host input capabilities.</p>
-        <p id="capture-status" role="status" aria-live="polite">Input capture off</p>
-        <p id="stream-status" role="status" aria-live="polite"></p>
-        </details>
+              <button type="button" data-key="ArrowLeft" aria-label="Left arrow">LEFT</button>
+              <button type="button" data-key="ArrowDown" aria-label="Down arrow">DOWN</button>
+              <button type="button" data-key="ArrowRight" aria-label="Right arrow">RIGHT</button>
+
+              <button type="button" data-key="ControlLeft" aria-pressed="false">CTRL</button>
+              <button type="button" data-key="MetaLeft" aria-pressed="false">WIN</button>
+              <button type="button" data-key="AltLeft" aria-pressed="false">ALT</button>
+            </div>
+            <label class="check-option"><input id="keyboard-resize" type="checkbox" checked> <span>Resize for keyboard</span></label>
+            <label class="check-option"><input id="gamepad" type="checkbox" checked disabled> <span>Gamepads</span></label>
+            <div class="setting-row">
+              <label for="gamepad-profile">Mapping</label>
+              <select id="gamepad-profile" aria-label="Gamepad mapping"><option value="standard">Standard</option><option value="xbox-android-chromium">Xbox Android</option></select>
+            </div>
+            <output id="keyboard-status" class="status-note" role="status" aria-live="polite"></output>
+            <output id="gamepad-status" class="status-note" role="status" aria-live="polite"></output>
+          </section>
+
+          <section id="panel-display" class="hud-panel" role="tabpanel" data-menu-panel="display" aria-labelledby="tab-display" hidden>
+            <div class="setting-row">
+              <label for="stream-fps">Frame rate</label>
+              <select id="stream-fps"><option value="60">60 FPS</option><option value="120">120 FPS</option><option value="90">90 FPS</option><option value="30">30 FPS</option></select>
+            </div>
+            <div class="setting-row">
+              <label for="stream-detail">Detail</label>
+              <select id="stream-detail"><option value="auto">Auto (DPR)</option><option value="1">1× CSS</option><option value="2">2× CSS</option></select>
+            </div>
+            <label class="check-option"><input id="video-adaptation" type="checkbox"> <span>Auto bitrate</span></label>
+            <div id="stream-manual-bitrate" class="setting-row">
+              <label for="stream-bitrate">Bitrate</label>
+              <select id="stream-bitrate"><option value="auto">Recommended</option><option value="1000">1 Mbps</option><option value="2000">2 Mbps</option><option value="4000">4 Mbps</option><option value="8000">8 Mbps</option><option value="12000">12 Mbps</option><option value="20000">20 Mbps</option><option value="30000">30 Mbps</option><option value="40000">40 Mbps</option><option value="60000">60 Mbps</option><option value="80000">80 Mbps</option><option value="100000">100 Mbps</option></select>
+            </div>
+            <output id="bitrate-limit-status" class="status-note" role="status" aria-live="polite"></output>
+            <output id="bitrate-recommendation" class="status-note" role="status" aria-live="polite"></output>
+            <label class="check-option"><input id="latency-adaptation" type="checkbox" disabled> Reduce bitrate at high RTT</label>
+            <label class="check-option"><input id="enable-desktop-scale" type="checkbox"> <span>Windows DPI control</span></label>
+            <div id="desktop-dpi-settings" class="dpi-subpanel" hidden>
+              <div class="setting-row">
+                <label for="desktop-scale">Scale</label>
+                <select id="desktop-scale"><option value="0">System</option><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="175">175%</option><option value="200">200%</option><option value="225">225%</option><option value="250">250%</option><option value="300">300%</option></select>
+              </div>
+              <label class="check-option"><input id="auto-desktop-scale" type="checkbox"> <span>Auto DPI</span></label>
+            </div>
+            <output id="desktop-scale-status" class="status-note" role="status" aria-live="polite"></output>
+            <button id="apply-quality" class="btn-primary btn-compact" type="button" disabled>Apply quality</button>
+            <div class="metric-strip">
+              <output id="video-quality">Video: negotiating…</output>
+              <output id="quality-request" role="status" aria-live="polite"></output>
+              <output id="audio-status" role="status" aria-live="polite"></output>
+            </div>
+          </section>
+
+          <section id="panel-more" class="hud-panel" role="tabpanel" data-menu-panel="more" aria-labelledby="tab-more" hidden>
+            <div class="panel-section">
+              <div class="section-title">Clipboard</div>
+              <label class="check-option"><input id="clipboard-sync" type="checkbox" checked> <span>Auto-sync</span></label>
+              <div class="pair-buttons">
+                <button id="clipboard-send" class="btn-secondary btn-compact" type="button" disabled>Send</button>
+                <button id="clipboard-copy" class="btn-secondary btn-compact" type="button" disabled>Get from Host</button>
+              </div>
+              <input id="clipboard-paste-box" type="text" placeholder="Paste here for Host…" autocomplete="off" spellcheck="false" disabled aria-label="Paste text to send to Host clipboard">
+              <output id="clipboard-status" class="status-note" role="status" aria-live="polite"></output>
+            </div>
+
+            <div class="panel-section">
+              <div class="section-title">Session</div>
+              <label class="check-option"><input id="disable-other-displays" type="checkbox" checked> <span>Disable other displays</span></label>
+              <label class="check-option"><input id="background-keepalive" type="checkbox" checked> <span>Keep alive in background</span></label>
+              <label class="check-option"><input id="stream-unified-connection" type="checkbox"> <span>Unified connection</span></label>
+              <div class="setting-row">
+                <label id="stream-connection-group-label" for="stream-connection-group" hidden>Grouping</label>
+                <select id="stream-connection-group" hidden disabled><option value="all">All unified</option><option value="video-audio">Video + audio</option><option value="video-input">Video + input</option><option value="audio-input">Audio + input</option></select>
+              </div>
+              <div class="setting-row">
+                <label for="stream-theme">Theme</label>
+                <select id="stream-theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+              </div>
+              <button type="button" id="stream-browser-help" class="btn-secondary btn-compact">Recommended browsers</button>
+            </div>
+
+            <details class="diagnostics-box">
+              <summary>Diagnostics</summary>
+              <div class="diagnostics-body">
+                <output id="latency" aria-live="polite">Control RTT: measuring…</output>
+                <output id="playback-status" role="status" aria-live="polite"></output>
+                <p id="input-capabilities" role="status" aria-live="polite">Waiting for host capabilities.</p>
+                <p id="capture-status" role="status" aria-live="polite">Input capture off</p>
+                <p id="stream-status" role="status" aria-live="polite"></p>
+              </div>
+            </details>
+          </section>
         </nav>
       </details>
-    <span id="remote-text-label" hidden>Remote text input</span>
-    <div id="remote-text" hidden contenteditable="true" role="textbox" aria-multiline="true" inputmode="none" virtualkeyboardpolicy="manual" tabindex="-1" autocapitalize="off" spellcheck="false" aria-label="Remote keyboard input" aria-describedby="remote-text-help"></div>
-    <p id="remote-text-help" hidden>Text is sent to the focused host control. Tap the same host text field again to open the phone keyboard, or use Keyboard manually. The keyboard stays open when host text focus changes; close it with Keyboard or the phone's Back button.</p>
+      <span id="remote-text-label" hidden>Remote text input</span>
+      <div id="remote-text" hidden contenteditable="true" role="textbox" aria-multiline="true" inputmode="none" virtualkeyboardpolicy="manual" tabindex="-1" autocapitalize="off" spellcheck="false" aria-label="Remote keyboard input" aria-describedby="remote-text-help"></div>
+      <p id="remote-text-help" hidden>Text is sent to the focused host control.</p>
       <dialog id="exit-dialog" aria-labelledby="exit-title">
         <h2 id="exit-title">Leave the stream?</h2>
-        <p>Reset connection reconnects with the selected quality, image and connection settings. Disconnect leaves the host session running. Quit closes the remote session only when no other clients are using it.</p>
-        <p>The connection stays active when this page is in the background where the browser permits. Android or the browser may suspend networking or discard the page; return here to resume or reconnect.</p>
-        <p id="exit-error" role="alert"></p>
+        <p class="dialog-copy">Reset reconnects with current settings. Disconnect keeps the Host session running. Quit closes it if idle.</p>
+        <p id="exit-error" class="dialog-error" role="alert"></p>
         <div class="exit-actions">
-        <button id="exit-cancel" type="button" autofocus>Cancel</button>
-        <button id="exit-reset" type="button">Reset connection</button>
-        <button id="exit-disconnect" type="button">Disconnect</button>
-        <button id="exit-quit" type="button">Quit session</button>
+          <button id="exit-cancel" class="btn-secondary" type="button" autofocus>Cancel</button>
+          <button id="exit-reset" class="btn-secondary" type="button">Reset</button>
+          <button id="exit-disconnect" class="btn-primary" type="button">Disconnect</button>
+          <button id="exit-quit" class="btn-danger" type="button">Quit session</button>
         </div>
       </dialog>
       <dialog id="file-transfer-dialog" aria-labelledby="file-transfer-title">
         <div class="file-dialog-header">
-          <h2 id="file-transfer-title">Host Downloads &amp; File Transfer</h2>
-          <button id="file-transfer-close" type="button" aria-label="Close file transfer">×</button>
+          <h2 id="file-transfer-title">File Transfer</h2>
+          <button id="file-transfer-close" class="icon-close" type="button" aria-label="Close file transfer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         </div>
         <div class="file-transfer-actions">
           <input id="file-upload-input" type="file" multiple hidden>
-          <button id="file-upload-btn" type="button">Upload to Host</button>
-          <button id="file-cancel-upload" type="button" hidden>Cancel upload</button>
-          <button id="file-up-dir" type="button" disabled>Up</button>
-          <button id="file-refresh" type="button">Refresh</button>
+          <button id="file-upload-btn" class="btn-primary btn-compact" type="button">Upload</button>
+          <button id="file-cancel-upload" class="btn-secondary btn-compact" type="button" hidden>Cancel</button>
+          <button id="file-up-dir" class="btn-secondary btn-compact" type="button" disabled>Up</button>
+          <button id="file-refresh" class="btn-secondary btn-compact" type="button">Refresh</button>
         </div>
         <p id="file-path-label" class="file-path-label">Downloads</p>
         <progress id="file-transfer-progress" max="100" value="0" hidden></progress>
-        <p id="file-transfer-progress-label" class="hint" hidden></p>
+        <p id="file-transfer-progress-label" class="status-note" hidden></p>
         <div id="file-list" class="file-list"></div>
-        <p id="file-transfer-status" role="status" aria-live="polite"></p>
+        <p id="file-transfer-status" class="status-note" role="status" aria-live="polite"></p>
       </dialog>
     </section>
     <dialog id="browser-recommendations" aria-labelledby="browser-recommendations-title">
       <h2 id="browser-recommendations-title">Recommended browsers</h2>
-      <p>Start with the latest version for your device:</p>
-      <ul>
-        <li><strong>Android:</strong> Google Chrome or Microsoft Edge.</li>
-        <li><strong>Windows:</strong> Google Chrome or Microsoft Edge.</li>
-        <li><strong>iPhone, iPad and Mac:</strong> Safari.</li>
-        <li><strong>Firefox:</strong> try as an alternative if controller mapping is wrong; it is not a guaranteed fix.</li>
+      <ul class="dialog-list">
+        <li><strong>Android &amp; Windows:</strong> Google Chrome or Microsoft Edge</li>
+        <li><strong>iPhone, iPad &amp; Mac:</strong> Safari</li>
+        <li><strong>Alternative:</strong> Firefox if gamepad mapping is off</li>
       </ul>
-      <p><strong>Video:</strong> H.264 WebRTC support does not guarantee hardware decoding or speed. Compare decode time per frame and dropped frames at the same resolution and frame rate; some browsers do not report decode timing.</p>
-      <p><strong>Gamepads:</strong> pair your controller with the device and test every button, trigger and stick in Standard mode. Xbox Series controller support and mapping depend on the OS, browser and device. The PWA uses the browser Gamepad API, not a raw native Xbox connection; different Chromium browsers may share the same mapping issue.</p>
-      <p>These are starting points, not a measured ranking or a guarantee. Sources: <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/WebRTC_codecs" target="_blank" rel="noopener noreferrer">MDN WebRTC codecs</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/RTCInboundRtpStreamStats/totalDecodeTime" target="_blank" rel="noopener noreferrer">decode timing</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API" target="_blank" rel="noopener noreferrer">Gamepad API</a>, <a href="https://support.xbox.com/en-US/help/games-apps/cloud-gaming/supported-browsers" target="_blank" rel="noopener noreferrer">Xbox cloud gaming browsers</a> (not a Njk benchmark).</p>
-      <button type="button" id="browser-help-close">Close</button>
+      <p class="dialog-copy">Sources: <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/WebRTC_codecs" target="_blank" rel="noopener noreferrer">WebRTC codecs</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API" target="_blank" rel="noopener noreferrer">Gamepad API</a>, <a href="https://support.xbox.com/en-US/help/games-apps/cloud-gaming/supported-browsers" target="_blank" rel="noopener noreferrer">Xbox cloud browsers</a>.</p>
+      <button type="button" id="browser-help-close" class="btn-primary btn-compact">Close</button>
     </dialog>
   </main>
-  <script type="module" src="./stream-76f0fd0a45c9e53e.js"></script>
+  <script type="module" src="./stream-c6866dbc04bfee59.js"></script>
 </body>
 </html>
