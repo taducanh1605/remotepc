@@ -8,7 +8,7 @@
   <meta name="description" content="Authenticated browser desktop streaming for Njk Host">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=20261220-v78">
+  <link rel="stylesheet" href="./style.css?v=20261224-v79">
   <title>Njk Stream</title>
 </head>
 <body>
@@ -147,6 +147,7 @@
               <button type="button" data-key="AltLeft" aria-pressed="false">ALT</button>
             </div>
             <label class="check-option"><input id="keyboard-resize" type="checkbox" checked> <span>Resize for keyboard</span></label>
+            <label class="check-option"><input id="touchpad-mode" type="checkbox"> <span>Touchpad mode (touchscreen)</span></label>
             <label class="check-option"><input id="gamepad" type="checkbox" checked disabled> <span>Gamepads</span></label>
             <div class="setting-row">
               <label for="gamepad-profile">Mapping</label>
@@ -226,6 +227,14 @@
                 <p id="input-capabilities" role="status" aria-live="polite">Waiting for host capabilities.</p>
                 <p id="capture-status" role="status" aria-live="polite">Input capture off</p>
                 <p id="stream-status" role="status" aria-live="polite"></p>
+                <label class="check-option"><input id="raw-input-debug" type="checkbox"> <span>Raw input log</span></label>
+                <div id="raw-input-panel" class="raw-input-panel" hidden>
+                  <div class="pair-buttons">
+                    <button id="raw-input-copy" class="btn-secondary btn-compact" type="button">Copy log</button>
+                    <button id="raw-input-clear" class="btn-secondary btn-compact" type="button">Clear</button>
+                  </div>
+                  <pre id="raw-input-log" class="raw-input-log"></pre>
+                </div>
               </div>
             </details>
           </section>
@@ -275,6 +284,6 @@
       <button type="button" id="browser-help-close" class="btn-primary btn-compact">Close</button>
     </dialog>
   </main>
-  <script type="module" src="./stream-b803b287aa690f1d.js"></script>
+  <script type="module" src="./stream-d975941e6275a90f.js"></script>
 </body>
 </html>
