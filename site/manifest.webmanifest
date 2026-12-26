@@ -1,17 +1,21 @@
 {
-  "id": "./",
   "name": "Njk Browser Stream",
   "short_name": "Njk Stream",
   "description": "Authenticated Windows desktop streaming over WebRTC",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "prefer_related_applications": false,
+  "categories": ["utilities", "productivity"],
   "launch_handler": { "client_mode": "navigate-existing" },
   "background_color": "#edf1ec",
   "theme_color": "#14231d",
   "icons": [
     { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
     { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }

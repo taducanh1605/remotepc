@@ -8,7 +8,8 @@
   <meta name="description" content="Authenticated browser desktop streaming for Njk Host">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=20261226-v85">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css?v=20261226-v86">
   <title>Njk Stream</title>
 </head>
 <body>
@@ -20,6 +21,7 @@
         <path d="M9.5 10.5l2.2 2.2 3.8-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <h1>Njk Stream</h1>
+      <span id="app-version" class="app-version">v86</span>
     </div>
     <button id="theme-toggle" class="theme-button" type="button" aria-label="Color theme">Auto</button>
   </header>
@@ -226,6 +228,7 @@
             <details class="diagnostics-box">
               <summary>Diagnostics</summary>
               <div class="diagnostics-body">
+                <p id="viewport-diagnostics" class="status-note">v86</p>
                 <output id="latency" aria-live="polite">Control RTT: measuring…</output>
                 <output id="playback-status" role="status" aria-live="polite"></output>
                 <p id="input-capabilities" role="status" aria-live="polite">Waiting for host capabilities.</p>
@@ -241,6 +244,7 @@
                 </div>
               </div>
             </details>
+            <p id="menu-version" class="menu-version">Njk Stream v86</p>
           </section>
         </nav>
       </details>
@@ -288,6 +292,6 @@
       <button type="button" id="browser-help-close" class="btn-primary btn-compact">Close</button>
     </dialog>
   </main>
-  <script type="module" src="./stream-6b55e42fa2f3ba3f.js"></script>
+  <script type="module" src="./stream-ea60fd07de78b6eb.js"></script>
 </body>
 </html>
