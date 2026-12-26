@@ -8,7 +8,7 @@
   <meta name="description" content="Authenticated browser desktop streaming for Njk Host">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=20261224-v83">
+  <link rel="stylesheet" href="./style.css?v=20261226-v84">
   <title>Njk Stream</title>
 </head>
 <body>
@@ -153,6 +153,10 @@
               <label for="gamepad-profile">Mapping</label>
               <select id="gamepad-profile" aria-label="Gamepad mapping"><option value="standard">Standard</option><option value="xbox-android-chromium">Xbox Android</option></select>
             </div>
+            <div class="setting-row">
+              <label for="key-debounce-ms">Anti-double key</label>
+              <select id="key-debounce-ms" aria-label="Anti-double key filter"><option value="0">Off</option><option value="40">40 ms</option><option value="60">60 ms</option><option value="80">80 ms</option><option value="100">100 ms</option><option value="120">120 ms</option></select>
+            </div>
             <output id="keyboard-status" class="status-note" role="status" aria-live="polite"></output>
             <output id="gamepad-status" class="status-note" role="status" aria-live="polite"></output>
           </section>
@@ -284,6 +288,6 @@
       <button type="button" id="browser-help-close" class="btn-primary btn-compact">Close</button>
     </dialog>
   </main>
-  <script type="module" src="./stream-4fa00eb24118a8b1.js"></script>
+  <script type="module" src="./stream-1badd180be946bf7.js"></script>
 </body>
 </html>
