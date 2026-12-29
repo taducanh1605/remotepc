@@ -9,19 +9,20 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="stylesheet" href="./style.css?v=20261228-v89">
+  <link rel="stylesheet" href="./style.css?v=20261229-v90">
   <title>Njk Stream</title>
 </head>
 <body>
   <header class="app-header">
     <div class="brand-lockup">
+      <button id="embedded-back" class="theme-button embedded-header-back" type="button" hidden aria-label="Back to ESPWake">← Back</button>
       <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
         <rect x="2.5" y="4" width="19" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
         <path d="M8 20.5h8M12 17v3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
         <path d="M9.5 10.5l2.2 2.2 3.8-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
       <h1>Njk Stream</h1>
-      <span id="app-version" class="app-version">v89</span>
+      <span id="app-version" class="app-version">v90</span>
     </div>
     <button id="theme-toggle" class="theme-button" type="button" aria-label="Color theme">Auto</button>
   </header>
@@ -75,13 +76,19 @@
     <p id="android-download" class="subtle-note">Need the native app? <a id="android-download-link" href="https://github.com/taducanh1605/remotepc#android-downloads" target="_blank" rel="noopener noreferrer">Download Android APK</a> <span id="android-download-status" role="status"></span></p>
     <p id="handoff-recovery" class="subtle-note" hidden><a href="https://taducanh1605.github.io/espwake/">Return to ESPWake</a></p>
     <section id="stream-shell" aria-label="Remote stream" hidden>
-      <div id="stream-loading" role="status" aria-live="polite" hidden><span class="loading-spinner" aria-hidden="true"></span><span id="stream-loading-text">Connecting</span></div>
+      <div id="stream-loading" role="status" aria-live="polite" hidden><span class="loading-spinner" aria-hidden="true"></span><span id="stream-loading-text">Connecting</span><button id="stream-loading-back" class="stream-loading-back" type="button" hidden>← Back</button></div>
       <div id="clipboard-toast" class="clipboard-toast" role="status" aria-live="polite" hidden><span id="clipboard-toast-preview"></span><button id="clipboard-toast-copy" class="btn-secondary" type="button">Copy</button><button id="clipboard-toast-close" class="icon-close" type="button" aria-label="Dismiss clipboard notification"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
       <canvas id="ws-screen" hidden aria-hidden="true"></canvas>
       <video id="screen" autoplay muted playsinline tabindex="0" aria-label="Remote desktop. Focus to send keyboard input."></video>
       <details id="stream-tools" hidden>
         <summary aria-label="Remote controls" title="Tap to open. Drag to move; arrow keys move, Home resets."><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
         <nav class="stream-menu-controls" aria-label="Remote controls">
+          <div id="embedded-menu-bar" class="embedded-menu-bar" hidden>
+            <button id="embedded-stream-back" class="embedded-back-btn" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Back to ESPWake</span>
+            </button>
+          </div>
           <div class="hud-tabs" role="tablist" aria-label="Control sections">
             <button type="button" role="tab" id="tab-actions" data-menu-tab="actions" aria-selected="true" aria-controls="panel-actions" tabindex="0">Actions</button>
             <button type="button" role="tab" id="tab-input" data-menu-tab="input" aria-selected="false" aria-controls="panel-input" tabindex="-1">Input</button>
@@ -228,7 +235,7 @@
             <details class="diagnostics-box">
               <summary>Diagnostics</summary>
               <div class="diagnostics-body">
-                <p id="viewport-diagnostics" class="status-note">v89</p>
+                <p id="viewport-diagnostics" class="status-note">v90</p>
                 <output id="latency" aria-live="polite">Control RTT: measuring…</output>
                 <output id="playback-status" role="status" aria-live="polite"></output>
                 <p id="input-capabilities" role="status" aria-live="polite">Waiting for host capabilities.</p>
@@ -244,7 +251,7 @@
                 </div>
               </div>
             </details>
-            <p id="menu-version" class="menu-version">Njk Stream v89</p>
+            <p id="menu-version" class="menu-version">Njk Stream v90</p>
           </section>
         </nav>
       </details>
@@ -292,6 +299,6 @@
       <button type="button" id="browser-help-close" class="btn-primary btn-compact">Close</button>
     </dialog>
   </main>
-  <script type="module" src="./stream-2d1b718e7c4798c2.js"></script>
+  <script type="module" src="./stream-c4c9d30fcf52b25f.js"></script>
 </body>
 </html>
